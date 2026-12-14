@@ -364,7 +364,10 @@ async function handleStatus(input: z.infer<typeof statusInputSchema>) {
       try {
         const token = normalizeToken(tokenInput)
         pairs.push({ target, token, info: resolveToken(token, target) })
-      } catch {}
+      } catch {
+        // Unsupported chain/token pairs are omitted from status.
+        continue
+      }
     }
   }
 
