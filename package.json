@@ -21,7 +21,11 @@
     "setup": "bun run bin/setup.ts",
     "solana-keygen": "bun run bin/solana-keygen.ts",
     "test": "bun test",
-    "check": "biome check",
+    "lint": "oxlint --max-warnings=0 .",
+    "lint:fix": "bun run lint --fix",
+    "format": "oxfmt --no-ignore=vcs --write .",
+    "format:check": "oxfmt --no-ignore=vcs --check .",
+    "check": "bun run lint && bun run format:check && bun run typecheck && bun run test",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -36,9 +40,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.5",
     "@types/bun": "^1.4.4",
     "@types/qrcode-terminal": "^0.12.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "typescript": "^7.0.2"
   }
 }
